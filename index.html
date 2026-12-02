@@ -15,12 +15,14 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:650;
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{header{background:white;color:black}.hero p,.home{color:black}.stat,.top nav,.skip{display:none}.files{grid-template-columns:1fr 1fr 1fr}.hero,.section{padding-block:1rem;margin-top:0}}
 
 .material-index>h3,.downloads>h3{margin:1.65rem 0 .65rem;color:var(--deep)}
-.material-card{background:#fff;border:1px solid var(--line);border-radius:.55rem;margin:.45rem 0;scroll-margin-top:.7rem}
+.material-card{--card-radius:.9rem;--inner-radius:calc(var(--card-radius) - 1px);background:#fff;border:1px solid var(--line);border-radius:var(--card-radius);margin:.45rem 0;scroll-margin-top:.7rem}
 .material-card>summary{display:grid;grid-template-columns:5.7rem minmax(0,1fr) 1.1rem;gap:.65rem;align-items:baseline;list-style:none;padding:.85rem 1rem;color:var(--ink);line-height:1.4}
 .material-card>summary::-webkit-details-marker{display:none}
 .material-card>summary::after{content:"";align-self:center;justify-self:center;width:.53rem;height:.53rem;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg)}
 .material-card[open]>summary::after{transform:rotate(225deg)}
-.material-card>summary:hover,.material-card[open]>summary{background:var(--pale);border-radius:.5rem}
+.material-card>summary{border-radius:var(--inner-radius)}
+.material-card>summary:hover,.material-card[open]>summary{background:var(--pale)}
+.material-card[open]>summary{border-radius:var(--inner-radius) var(--inner-radius) 0 0}
 .material-body{padding:1rem;min-width:0;border-top:1px solid var(--line)}
 .material-body figure{margin:0}.material-body figcaption,.material-body>p{margin:.85rem 0 0;color:var(--dim);line-height:1.55}
 .material-body>p:first-child{margin:0 0 .85rem}
@@ -65,15 +67,15 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:650;
 
 .material-card[id^="tabela-s"]{
   --frame:#376563;--grid:#819f9a;--field-title:#153c3a;--field-bg:#deebe6;
-  border:2px solid var(--frame);border-radius:.6rem;background:#fff;
+  --inner-radius:calc(var(--card-radius) - 2px);border:2px solid var(--frame);background:#fff;
 }
-.material-card[id^="tabela-s"]>summary{border-radius:.45rem;color:#112f31}
-.material-card[id^="tabela-s"][open]>summary{background:#e2efea;border-radius:.45rem .45rem 0 0}
-.material-card[id^="tabela-s"]>.material-body{border-top:1px solid var(--frame);padding:clamp(.65rem,1.7vw,1.1rem);background:#f6f9f7;border-radius:0 0 .45rem .45rem}
-.record{overflow:visible;border:2px solid var(--frame);border-radius:.45rem;background:white}
+.material-card[id^="tabela-s"]>summary{color:#112f31}
+.material-card[id^="tabela-s"][open]>summary{background:#e2efea}
+.material-card[id^="tabela-s"]>.material-body{border-top:1px solid var(--frame);padding:clamp(.65rem,1.7vw,1.1rem);background:#f6f9f7;border-radius:0 0 var(--inner-radius) var(--inner-radius)}
+.record{--record-radius:.72rem;--record-inner-radius:calc(var(--record-radius) - 2px);overflow:visible;border:2px solid var(--frame);border-radius:var(--record-radius);background:white}
 
 .record{--cell-pad:.85rem;--heading-bg:#153c41;--id-rule:#506c75;--id-label-bg:#d6e6ec;--id-label:#10313e;--id-value:#13272d}
-.record-heading{padding:0;border:0;background:var(--heading-bg);color:#fff;border-radius:.27rem .27rem 0 0}
+.record-heading{padding:0;border:0;background:var(--heading-bg);color:#fff;border-radius:var(--record-inner-radius) var(--record-inner-radius) 0 0}
 .record-heading h4{margin:0;padding:.68rem var(--cell-pad);border-inline:1px solid transparent;color:#fff;font:700 1.22rem/1.35 "Source Sans 3","Segoe UI",Arial,sans-serif;overflow-wrap:anywhere}
 .record-heading h4 a{color:inherit}
 .identity-table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;border:1px solid var(--id-rule);background:#fff}
@@ -96,8 +98,8 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:650;
 .record-grid thead th{background:var(--field-bg);color:var(--field-title);font-weight:700;line-height:1.35;border-bottom:1px solid var(--grid);vertical-align:top}
 .record-grid + .record-grid{border-top:1.5px solid var(--frame)}
 .record-grid td{background:white;padding-block:.68rem}
-.record-grid:last-child tbody tr>:first-child{border-bottom-left-radius:.3rem}
-.record-grid:last-child tbody tr>:last-child{border-bottom-right-radius:.3rem}
+.record-grid:last-child tbody tr>:first-child{border-bottom-left-radius:var(--record-inner-radius)}
+.record-grid:last-child tbody tr>:last-child{border-bottom-right-radius:var(--record-inner-radius)}
 .record-value p{margin:0}.record-value p+p{margin-top:.3rem}
 .record-grid .small-label{display:none}
 @container(min-width:36.01rem){
@@ -112,12 +114,44 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:650;
   .record-grid td+td{border-top:1px solid var(--grid)}
   .record-grid .small-label{display:block;background:var(--field-bg);color:var(--field-title);font-size:.91rem;font-weight:700;line-height:1.35;border-right:1px solid var(--grid);padding:.63rem var(--cell-pad)}
   .record-value{min-width:0;padding:.6rem var(--cell-pad)}
+  .record-grid:last-child tbody tr>:first-child:not(:last-child){border-bottom-left-radius:0}
+  .record-grid:last-child tbody tr>:last-child{border-radius:0 0 var(--record-inner-radius) var(--record-inner-radius);overflow:clip}
   .record-grid.prose td{display:block}
   .record-grid.prose .small-label{border-right:0;border-bottom:1px solid var(--grid)}
 }
 @container(max-width:19rem){.record{--cell-pad:.38rem}.identity-table th{font-size:.82rem}.identity-table td{font-size:.85rem}}
 @media print{.record-grid,.record-heading,.identity-table th,.record-grid th{print-color-adjust:exact}}
 
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .material-card > summary::after {
+    transition: transform 160ms cubic-bezier(.25,.7,.3,1);
+  }
+  .material-card > summary,
+  .record-controls button,
+  .zoom {
+    transition: background-color 120ms ease-out, border-color 120ms ease-out;
+  }
+  .record.is-arriving {
+    animation: troca-de-ficha 160ms cubic-bezier(.2,.7,.3,1);
+  }
+  @keyframes troca-de-ficha {
+    from { opacity:.82; transform:translateY(3px) }
+    to   { opacity:1; transform:translateY(0) }
+  }
+  .material-card[open] > .material-body { animation:abrir-material 150ms ease-out }
+  @keyframes abrir-material {
+    from { opacity:.82 }
+    to   { opacity:1 }
+  }
+  @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+    .material-card::details-content {
+      opacity:0;
+      transition:opacity 110ms ease-out, content-visibility 110ms allow-discrete;
+    }
+    .material-card[open]::details-content { opacity:1; transition-duration:0s }
+  }
+}
 </style></head><body><a class="skip" href="#materiais">Ir aos arquivos</a>
 <header id="inicio"><div class="wrap"><div class="top"><a class="home" href="#inicio">Biotecnologia · IMS/UFBA</a><nav aria-label="Navegação principal"><a href="#materiais">Materiais</a><a href="#normas">Submissão</a></nav></div>
 <div class="hero"><div><p class="eyebrow">Trabalho de conclusão de curso · Revisão integrativa</p><h1>Do algoritmo ao antígeno</h1><p class="lead">Potencial, limitações e evidências translacionais da imunoinformática no câncer colorretal.</p><p class="byline">Ryan de Brito Almeida e Bruno Lopes Bastos</p></div><div class="stat"><strong>29</strong><small>estudos primários incluídos</small></div></div></div></header>
@@ -386,6 +420,7 @@ for (const button of document.querySelectorAll('.zoom')) {
   });
 }
 
+const allowMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
 for (const section of document.querySelectorAll('.records')) {
   const items = Array.from(section.querySelectorAll('.record'));
   const nav = section.querySelector('.record-navigator');
@@ -399,9 +434,19 @@ for (const section of document.querySelectorAll('.records')) {
   const position = document.createElement('span');
   footer.append(back, position, forward);
   section.append(footer);
+  let previousItem = items[0];
+  function finishArrival(event) {
+    if (event.animationName === 'troca-de-ficha') event.target.classList.remove('is-arriving');
+  }
+  section.addEventListener('animationend', finishArrival);
+  section.addEventListener('animationcancel', finishArrival);
   let index = 0;
   let all = false;
   function show(announce) {
+    const selected = items[index];
+    previousItem.classList.remove('is-arriving');
+    if (!all && selected !== previousItem && allowMotion.matches) selected.classList.add('is-arriving');
+    previousItem = selected;
     items.forEach((item, i) => { item.hidden = !all && i !== index; });
     select.selectedIndex = index;
     select.disabled = all;
