@@ -10,8 +10,9 @@ header{background:var(--deep);color:white}.top{display:flex;justify-content:spac
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:end;padding-block:clamp(2.2rem,5.4vw,4.5rem)}.eyebrow,.code,.fmt,.stat small{font-family:"IBM Plex Mono",Consolas,monospace;font-size:.88rem;letter-spacing:.025em}.eyebrow{margin:0 0 .75rem;color:#bce3d9}.hero h1,h2,.stat strong{font-family:"Source Serif 4",Georgia,serif;font-weight:500}.hero h1{font-size:clamp(2.45rem,6vw,4.6rem);line-height:1.05;letter-spacing:-.055em;margin:0 0 .7rem}.lead{font-size:clamp(1.08rem,2.2vw,1.35rem);max-width:43rem;line-height:1.45;color:#e1f0eb;margin:0}.byline{color:#c8e4da;font-size:.97rem;margin:1.4rem 0 0}.stat{border-left:1px solid #648985;padding-left:1.6rem;min-width:10rem;margin-bottom:.1rem}.stat strong{font-size:4.5rem;line-height:1;display:block;color:#c4eed5;font-variant-numeric:lining-nums}.stat small{display:block;margin-top:.4rem;max-width:8rem;color:#dceee5}
 main{padding-bottom:3rem}section{scroll-margin-top:1rem}.section{margin-top:clamp(2.4rem,4.5vw,3.6rem)}h2{font-size:clamp(1.85rem,3.6vw,2.65rem);line-height:1.1;letter-spacing:-.035em;margin:0 0 1rem}h3{margin:0;line-height:1.28;font-size:1.1rem}
 details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:650;padding:.85rem 0;min-height:2.75rem;color:#195653}summary::marker{color:#467b74}.index{margin-top:1.15rem}.links{list-style:none;padding:0;margin:0 0 1rem}.links a{display:grid;grid-template-columns:5.1rem 1fr auto;align-items:baseline;gap:.7rem;text-decoration:none;border-top:1px solid #e2ebe8;padding:.55rem .15rem;color:var(--ink)}.links a:hover span:nth-child(2){text-decoration:underline}.code,.pg{color:var(--accent)}.pg{font-size:.88rem;white-space:nowrap}
-.rules{border-top:2px solid var(--ink);padding-top:1.75rem}.section-intro{max-width:51rem;color:var(--dim);margin:.5rem 0 1.4rem}.guideline-group{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(10rem,1fr) minmax(0,2.5fr);gap:1.25rem;padding:1.25rem 0}.guideline-group h3{color:#1b5651;font-size:1.13rem}.guideline-group ul{margin:0;padding-left:1.2rem}.guideline-group li{margin:.05rem 0 .7rem}.guideline-group li:last-child{margin-bottom:0}.guideline-group li::marker{color:#527c74}footer{border-top:1px solid var(--line);padding-block:1.2rem;color:var(--dim);font-size:.9rem}.ft{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
-@media(max-width:43rem){.hero{grid-template-columns:1fr;gap:1rem}.stat{display:none}.guideline-group{grid-template-columns:1fr;gap:.65rem}.top{align-items:start;flex-wrap:wrap}.top nav{gap:1rem}.links a{grid-template-columns:4.6rem 1fr auto;gap:.35rem}.byline{margin-top:1rem}}
+.rules{border-top:2px solid var(--ink);padding-top:1.75rem}.section-intro{max-width:51rem;color:var(--dim);margin:.5rem 0 1.4rem}.rules :is(p,li){text-align:justify;text-align-last:start;hyphens:auto;overflow-wrap:break-word}
+.guideline-group{min-width:0;border-top:1px solid var(--line);padding:1.25rem 0}.guideline-group h3{color:#1b5651;font-size:1.13rem}.guideline-group ul{margin:0;padding-left:1.2rem}.guideline-group li{margin:.05rem 0 .7rem}.guideline-group li:last-child{margin-bottom:0}.guideline-group li::marker{color:#527c74}footer{border-top:1px solid var(--line);padding-block:1.2rem;color:var(--dim);font-size:.9rem}.ft{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+@media(max-width:43rem){.hero{grid-template-columns:1fr;gap:1rem}.stat{display:none}.top{align-items:start;flex-wrap:wrap}.top nav{gap:1rem}.links a{grid-template-columns:4.6rem 1fr auto;gap:.35rem}.byline{margin-top:1rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{header{background:white;color:black}.hero p,.home{color:black}.stat,.top nav,.skip{display:none}.files{grid-template-columns:1fr 1fr}.hero,.section{padding-block:1rem;margin-top:0}}
 
 .material-index>h3,.downloads>h3{margin:1.65rem 0 .65rem;color:var(--deep)}
@@ -176,17 +177,20 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:650;
 .copy-query:focus-visible{outline:3px solid #bc5510;outline-offset:2px}
 @media print{.copy-query{display:none}}
 
+.rules .optional{margin-top:.65rem;padding:clamp(1rem,1.7vw,1.6rem);border:1px solid var(--line);border-inline-start:3px solid #4c7670;border-radius:.55rem;background:#eef5f2;break-inside:avoid}
+.rules .optional p{margin:0}
 @media screen{
   .wrap{max-width:none;padding-inline:clamp(1.15rem,3.5vw,5rem)}
-  .guideline-group{display:block}
   .guideline-group h3{margin-bottom:.7rem}
 }
 @media screen and (min-width:58rem){
-  .guidelines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"required conditional" "optional conditional";grid-template-rows:auto 1fr;align-items:start;gap:0 clamp(1.75rem,3vw,4rem)}
-  .guidelines>.required{grid-area:required}
-  .guidelines>.conditional{grid-area:conditional}
-  .guidelines>.optional{grid-area:optional}
-  .guideline-group{padding-block:1.05rem 1.25rem}
+  .guidelines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(1.75rem,3vw,4rem)}
+  .guidelines>.guideline-group{padding-block:1.05rem 1.25rem}
+  @supports(grid-template-rows:subgrid){
+    .guidelines>.guideline-group{display:grid;grid-row:span 2;grid-template-rows:subgrid;align-content:start;align-items:start}
+  }
+  .rules .optional{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,3.5fr);gap:clamp(1rem,2.5vw,3rem);align-items:baseline}
+  .rules .optional h3{margin:0}
   .guideline-group li{margin-bottom:.65rem}
   .material-shelf{display:grid;gap:.55rem .8rem}
   .material-shelf.tables{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -510,11 +514,10 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:650;
 <li><strong>Figuras e tabelas.</strong> Enviar as figuras separadamente, em ordem de citação, em TIFF ou JPEG, RGB, 300 dpi. Inserir tabelas editáveis no fim do manuscrito. Tabelas de várias páginas seguem para o suplemento. Para imagens adaptadas ou reproduzidas, providenciar as permissões devidas. <a href="https://www.frontiersin.org/journals/immunology/for-authors/submission-checklist">Requisitos dos arquivos</a>.</li>
 <li><strong>Suplemento e uso de IA.</strong> Anexar ao sistema editorial os arquivos suplementares citados no texto, com legendas próprias e sem marcas de revisão, números de linha ou repetição de título e autoria do artigo. Se houve uso de IA generativa na redação ou edição, declarar nos Agradecimentos e, quando pertinente, nos Métodos, identificando ferramenta, versão, modelo e fonte. <a href="https://www.frontiersin.org/journals/immunology/for-authors/author-guidelines">Normas para suplemento e IA</a>.</li>
 <li><strong>Em caso de aceitação.</strong> A publicação em ambas as categorias tem taxa do tipo A. Consultar o valor vigente e a possibilidade de cobertura institucional. <a href="https://www.frontiersin.org/journals/immunology/for-authors/publishing-fees">Taxas e apoio</a>.</li></ul></div>
-<div class="guideline-group optional"><h3>Opcional ou recomendado</h3>
-<ul>
-<li>O guia recomenda espaçamento simples e descrições alternativas para as figuras. É possível acrescentar material de apoio em formatos aceitos, como planilhas de extração em Excel ou CSV. Um apêndice breve, de até uma página, é opcional e entra na contagem do manuscrito. <a href="https://www.frontiersin.org/journals/immunology/for-authors/author-guidelines">Formatos e materiais complementares</a>.</li>
-</ul></div>
-</div></section></main>
+</div>
+<aside class="guideline-group optional" aria-labelledby="normas-opcionais"><h3 id="normas-opcionais">Opcional ou recomendado</h3>
+<p>O guia recomenda espaçamento simples e descrições alternativas para as figuras. É possível acrescentar material de apoio em formatos aceitos, como planilhas de extração em Excel ou CSV. Um apêndice breve, de até uma página, é opcional e entra na contagem do manuscrito. <a href="https://www.frontiersin.org/journals/immunology/for-authors/author-guidelines">Formatos e materiais complementares</a>.</p></aside>
+</section></main>
 <footer><div class="wrap ft"><span>Normas consultadas em 2 de dezembro de 2026.</span><a href="#inicio">Voltar ao início</a></div></footer>
 <script>
 function revealTarget() {
