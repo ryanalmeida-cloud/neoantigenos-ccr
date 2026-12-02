@@ -29,6 +29,13 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:650;
 .figure-scroll{max-width:100%;overflow:auto;overscroll-behavior-x:contain}
 .figure-scroll img{display:block;max-width:100%;height:auto;margin:auto}
 .figure-scroll.enlarged img{max-width:none;width:auto;max-height:none;margin:0}
+@media screen{
+  .figure-scroll:not(.enlarged) img{width:auto}
+  .figure-scroll:not(.enlarged) img,.figure-scroll.enlarged{
+    max-height:clamp(40vh,calc(100vh - 9rem),76vh);
+    max-height:clamp(40svh,calc(100svh - 9rem),76svh);
+  }
+}
 .zoom{font:inherit;color:var(--accent);background:#fff;border:1px solid var(--line);border-radius:.35rem;padding:.3rem .7rem;cursor:pointer;margin-bottom:.65rem}
 .figure-scroll:focus-visible,.zoom:focus-visible{outline:3px solid #bc5510;outline-offset:2px}
 @media(max-width:43rem){.material-card>summary{grid-template-columns:4.5rem minmax(0,1fr) .8rem;padding:.75rem;gap:.4rem}.material-body{padding:.65rem}.figure-scroll.enlarged img{max-width:1800px}}
@@ -524,13 +531,31 @@ document.addEventListener('click', event => {
   if (link && link.hash === location.hash) revealTarget();
 });
 for (const button of document.querySelectorAll('.zoom')) {
-  button.hidden = false;
-  button.addEventListener('click', () => {
-    const panel = document.getElementById(button.getAttribute('aria-controls'));
-    const enlarged = panel.classList.toggle('enlarged');
+  const panel = document.getElementById(button.getAttribute('aria-controls'));
+  const card = button.closest('details');
+  function setZoom(enlarged) {
+    panel.classList.toggle('enlarged', enlarged);
     button.setAttribute('aria-pressed', String(enlarged));
-    button.textContent = enlarged ? 'Ajustar à largura' : 'Ampliar figura';
-    if (!enlarged) panel.scrollLeft = 0;
+    button.textContent = enlarged ? 'Ver figura inteira' : 'Ampliar figura';
+    if (!enlarged) panel.scrollTo(0, 0);
+  }
+  button.hidden = false;
+  button.addEventListener('click', () => setZoom(!panel.classList.contains('enlarged')));
+  function fitOnScreen() {
+    if (!card.open || panel.classList.contains('enlarged')) return;
+    const bounds = panel.getBoundingClientRect();
+    const height = document.documentElement.clientHeight;
+    if (bounds.top >= 0 && bounds.bottom <= height) return;
+    if (bounds.bottom - card.getBoundingClientRect().top + 16 <= height) {
+      card.scrollIntoView({block: 'start'});
+    } else {
+      panel.scrollIntoView({block: 'center'});
+    }
+  }
+  panel.querySelector('img').addEventListener('load', () => requestAnimationFrame(fitOnScreen));
+  card.addEventListener('toggle', () => {
+    if (card.open) requestAnimationFrame(fitOnScreen);
+    else setZoom(false);
   });
 }
 
